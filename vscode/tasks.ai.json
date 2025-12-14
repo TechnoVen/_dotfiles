@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AI: Copy context pack to clipboard",
+      "type": "shell",
+      "command": "test -d .ai && (echo \"# === AI CONTEXT PACK ===\"; echo; for f in .ai/context.md .ai/architecture.md .ai/decisions.md .ai/conventions.md; do if test -f \"$f\"; then echo \"\\n---\\n## $f\\n\"; cat \"$f\"; fi; done) | (command -v pbcopy >/dev/null 2>&1 && pbcopy || (command -v wl-copy >/dev/null 2>&1 && wl-copy) || (command -v xclip >/dev/null 2>&1 && xclip -selection clipboard) || cat > /dev/null)",
+      "problemMatcher": []
+    }
+  ]
+}
